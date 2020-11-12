@@ -1,5 +1,6 @@
 # Datacleaning
 
+# Transforming
 First I have to clean the coordinates from the RDW dataset:
 ```js
 // from Stan Brankras  https://github.com/StanBankras/functional-programming/blob/56585a9b63601b68de3bcc3b26050b85ca05cf5e/utils.js#L36-L54
@@ -43,5 +44,15 @@ function getCenterCoord(coordinates) {
   }
 
   return longLat;
+}
+```
+This cleaned most of all the coordinates from the RDW Dataset, but some returned `NaN`. I excluded these with an if statement:
+```js
+if (!Number.isNaN(getCenterCoord(garage.areageometryastext)[0]) || !Number.isNaN(getCenterCoord(garage.areageometryastext)[1])) {
+	coordinateObj = {
+		long: getCenterCoord(garage.areageometryastext)[0],
+		lat: getCenterCoord(garage.areageometryastext)[1]
+	}
+	coordinatesArray.push(coordinateObj)
 }
 ```
