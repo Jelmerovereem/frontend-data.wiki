@@ -2,6 +2,7 @@
 
 # Transforming
 First I have to clean the coordinates from the RDW dataset:
+From **POINT (6.8635054 53.325557274)** to **long: 6.8635054, lat: 53.325557274**
 ```js
 // from Stan Brankras  https://github.com/StanBankras/functional-programming/blob/56585a9b63601b68de3bcc3b26050b85ca05cf5e/utils.js#L36-L54
 
