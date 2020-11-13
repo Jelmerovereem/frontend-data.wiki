@@ -49,5 +49,29 @@ function renderMap(data) {
 }
 ```
 
-Now the map is present!:
+Now the map is present!  
 ![image](https://user-images.githubusercontent.com/58043913/99078338-875d8880-25be-11eb-8fc8-5b0a29bb6a7f.png)
+
+## Fetching parking data
+Now I have to get the parking data from the RDW.
+
+First I fetch the dataset with the areaId's and area descriptions(the same goes for the capacity dataset):
+```js
+let garageData;
+
+fetch('https://opendata.rdw.nl/resource/adw6-9hsg.json?$limit=8352&$$app_token=zI34snM8XBhNRzxL50vrTeOLA')
+.then(response => response.json())
+.then((data) => {
+	garageData = data;
+});
+
+//capacity data
+let capacityData;
+
+fetch('https://opendata.rdw.nl/resource/b3us-f26s.json?$limit=1567&$$app_token=zI34snM8XBhNRzxL50vrTeOLA')
+.then(response => response.json())
+.then((data) => {
+	capacityData = data;
+})
+```
+
