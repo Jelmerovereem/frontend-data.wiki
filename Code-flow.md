@@ -75,7 +75,11 @@ fetch('https://opendata.rdw.nl/resource/b3us-f26s.json?$limit=1567&$$app_token=z
 })
 ```
 
-Now it's getting interesting, I want to fetch the data for the parking locations, clean and convert this data.
+Now it's getting interesting, I want to fetch the data for the parking locations, clean and convert this data.  
+  
+Before cleaning: POINT (6.8635054 53.325557274)  
+After cleaning: long:6.8635054, lat: 53.325557274  
+  
 I first fetch the dataset:
 ```js
 fetch('https://opendata.rdw.nl/resource/nsk3-v9n7.json?$limit=6101&$$app_token=zI34snM8XBhNRzxL50vrTeOLA')
