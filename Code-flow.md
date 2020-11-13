@@ -75,3 +75,202 @@ fetch('https://opendata.rdw.nl/resource/b3us-f26s.json?$limit=1567&$$app_token=z
 })
 ```
 
+Now it's getting interesting, I want to fetch the data for the parking locations, clean and convert this data.
+I first fetch the dataset:
+```js
+fetch('https://opendata.rdw.nl/resource/nsk3-v9n7.json?$limit=6101&$$app_token=zI34snM8XBhNRzxL50vrTeOLA')
+.then(response => response.json())
+.then((data) => {
+	//do something
+});
+```
+
+After that I have to loop over the parking spots and clean this data, my classmate(Stan Brankras) has written functions for cleaning this data:  
+[functions for cleaning data (Stan Brankras)](https://github.com/StanBankras/functional-programming/blob/56585a9b63601b68de3bcc3b26050b85ca05cf5e/utils.js#L36-L54)
+```js
+fetch('https://opendata.rdw.nl/resource/nsk3-v9n7.json?$limit=6101&$$app_token=zI34snM8XBhNRzxL50vrTeOLA')
+.then(response => response.json())
+.then((data) => {
+	data.forEach((garage) => {
+		let coordinateObj;
+		if (garage.areageometryastext != "" && garage.areageometryastext != undefined) {
+			if (!Number.isNaN(getCenterCoord(garage.areageometryastext)[0]) || !Number.isNaN(getCenterCoord(garage.areageometryastext)[1])) {
+			coordinateObj = { // create object with areaid and coordinates
+				areaId: garage.areaid,
+				long: getCenterCoord(garage.areageometryastext)[0],
+				lat: getCenterCoord(garage.areageometryastext)[1]
+			}
+			coordinatesArray.push(coordinateObj) // push every object into array
+		}
+		}			
+	});
+});
+```
+
+Now I have to combine the data from the 3 separate datasets:
+```js
+function combineData(garageData, garageLocatieData, variableData) {
+  let outcomeData=[];
+
+  garageLocatieData.forEach((garage)=> {
+      var result=garageData.find(obj=> {
+          return obj.areaid===garage.areaId;
+        }
+
+      );
+
+      if (result===undefined) {
+        var garageObj= {
+          areaId: garage.areaId,
+          long: garage.long,
+          lat: garage.lat,
+          areaDesc: "onbekend"
+        }
+      }
+
+      else {
+        var garageObj= {
+          areaId: garage.areaId,
+          long: garage.long,
+          lat: garage.lat,
+          areaDesc: result.areadesc
+        }
+      }
+
+      outcomeData.push(garageObj);
+    }
+
+  );
+
+  //capacity
+  outcomeData.forEach((garage)=> {
+      var capacityObj=variableData.find(obj=> {
+          return obj.areaid===garage.areaId
+        }
+
+      ) if (capacityObj===undefined || capacityObj.capacity===undefined) {
+        garage.capacity="onbekend";
+      }
+
+      else {
+        garage.capacity=capacityObj.capacity;
+      }
+    }
+
+  ) renderPoints(outcomeData)
+}
+```
+
+After I have combined the data I can show the parking spots on the map with `renderPoints()`:
+```js
+function renderPoints(coordinates) {
+	if (coordinates[0].hasOwnProperty("paid")) {
+		var circle = group.selectAll("circle")
+		.data(coordinates);
+
+		circle.exit().remove();
+		circle.enter().append("circle")
+			.attr("r", 4)
+			.attr("transform", (obj) => {
+				return `translate(${projection([obj.long, obj.lat])})`;
+			});
+
+		circle.transition()
+			.duration(500)
+			.attr("fill", (obj) => {
+				if (/VERGUNNING|VERGUNP|VERGUN-ALG|VERGUN-MV/.test(obj.paid)) {
+					return "red"
+				} else if (/BETAALDP|GARAGEP/.test(obj.paid)) {
+					return "orange"
+				} else if (/onbekend/.test(obj.paid)) {
+					return "grey"
+				} else {
+					return "green"
+				}
+			})
+	} else {
+	var circle = group.selectAll("circle")
+	.data(coordinates);
+
+	if (!circle.empty()) {
+		circle.exit().remove();
+	}
+
+	circle.enter().append("circle")
+		.attr("r", 4)
+		.attr("transform", (obj) => {
+			return `translate(${projection([obj.long, obj.lat])})`;
+		})
+		.attr("fill", (obj) => {
+			if (obj.capacity <= 800) {
+				return "red"
+			} else if (obj.capacity > 800 && obj.capacity <= 1600) {
+				return "orange"
+			} else {
+				return "green"
+			}
+	});
+	
+	circle.transition()
+		.duration(500)
+		.attr("fill", (obj) => {
+				if (obj.capacity <= 800) {
+					return "red"
+				} else if (obj.capacity > 800 && obj.capacity <= 1600) {
+					return "orange"
+				} else {
+					return "green"
+				}
+		})
+	}
+
+}
+```
+
+After that I add a tooltip:
+```js
+const tooltip = document.querySelector(".tooltip");
+	group.selectAll("circle").on("mouseover", (event, obj) => {
+		tooltip.innerHTML = obj.areaDesc + "<br>";
+		if (obj.paid === undefined) {
+			tooltip.innerHTML += "capacity: " + obj.capacity;	
+		} else {
+			tooltip.innerHTML += "Paid/free: " + obj.paid;	
+		}
+		
+		
+
+		tooltip.style.left = (event.pageX) + "px";
+		tooltip.style.top = (event.pageY + 10) + "px";
+		tooltip.classList.add("focus");
+		tooltip.style.opacity = "1";
+
+		
+	})
+	.on("mouseout", () => {
+		tooltip.style.opacity = "0";
+	});
+```
+
+For the interactivity, I need to change the data on the change of a dropdown:
+```js
+function updateData() {
+	const variable = this.value;
+	if (variable === "capacity") {
+                /* Set bar */
+		document.querySelector(".first").innerText = "0";
+		document.querySelector(".last").innerText = "10";
+		combineData(garageData, coordinatesArray, capacityData);
+	} else if (variable === "paid/free") {
+		document.querySelector(".first").innerText = "Betalen";
+		document.querySelector(".last").innerText = "Gratis";
+		fetch('https://opendata.rdw.nl/resource/adw6-9hsg.json?$limit=8352&$$app_token=zI34snM8XBhNRzxL50vrTeOLA') // fetch the paid/free data
+		.then(response => response.json())
+		.then((paidData) => {
+			combineData(garageData, coordinatesArray, paidData)
+		})
+	}
+}
+
+dropdown.addEventListener("change", updateData);
+```
