@@ -47,11 +47,8 @@ To answer the main theme question I first need some subquestions, I need researc
 
 **After feedback**
 1. What are the cheapest parking spots?  
-   _assumption_
 2. Where are the most parking spots?  
-   _assumption_
 3. Where are the available/free parking spots?  
-   _assumption_
 ***
 
 
@@ -125,6 +122,19 @@ To answer the main theme question I first need some subquestions, I need researc
          1. _Road id/name_
          1. _Business_
          1. _GeoData_
+
+## Conclusion
+With my [visualization](https://goofy-lovelace-d5d533.netlify.app/), I want to answer my main question; _What is the best way to park in the city throughout the Netherlands?_  
+When you park your car you want to have a cheap spot and a parking garage with a high chance of available spots.  
+My visualization shows you where the free spots are and where there is a high capacity, so more chance on an available spot.
+
+Each circle/dot represents a garage on the map, depending on your choice of view you can compare the circles with the legend to see which parking garages suits your needs the best.
+
+**Legend:**  
+![Legend](https://user-images.githubusercontent.com/58043913/105974622-5f92a280-608e-11eb-90f4-abc527cd9f42.png)
+
+**Map with garages:**  
+![Map](https://user-images.githubusercontent.com/58043913/105974751-805af800-608e-11eb-80e0-fb598485ab8e.png)
 
 ## Sources
 1. [Car photo](https://github.com/Jelmerovereem/functional-programming/wiki/Concept-research-questions#concept): [https://unsplash.com/photos/aiwuLjLPFnU](https://unsplash.com/photos/aiwuLjLPFnU)
