@@ -186,7 +186,8 @@ function checkOption(variableData, garagesData) {
 }
 ```
 
-After I have combined the data I can show the parking spots on the map with `renderPoints()`:
+After I have combined the data I can show the parking spots on the map with `renderPoints()`.
+With .join() I can easily say what needs to happen when data gets updated through enter and exit:
 ```js
 function renderPoints(coordinates) {
 	let circle = group.selectAll("circle");
