@@ -70,6 +70,9 @@ circle
   )
 ```
 
+![Visualization](https://user-images.githubusercontent.com/58043913/105973295-dc248180-608c-11eb-9eb2-7bd72bc60dc1.gif)
+
+
 **Sources**
 * [Update pattern image: https://medium.com/@jordanbautista/you-me-and-d3-a-look-inside-d3-js-enter-update-and-exit-selection-methods-164c5d15e512](https://medium.com/@jordanbautista/you-me-and-d3-a-look-inside-d3-js-enter-update-and-exit-selection-methods-164c5d15e512)
 * [General update pattern on Observable from M.Bostock](https://observablehq.com/@d3/general-update-pattern)
