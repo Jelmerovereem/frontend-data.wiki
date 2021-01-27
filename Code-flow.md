@@ -90,7 +90,9 @@ fetch('https://opendata.rdw.nl/resource/nsk3-v9n7.json?$limit=6101&$$app_token=z
 ```
 
 After that I have to loop over the parking spots and clean this data, my classmate(Stan Brankras) has written functions for cleaning this data:  
-[functions for cleaning data (Stan Brankras)](https://github.com/StanBankras/functional-programming/blob/56585a9b63601b68de3bcc3b26050b85ca05cf5e/utils.js#L36-L54)
+[functions for cleaning data (Stan Brankras)](https://github.com/StanBankras/functional-programming/blob/56585a9b63601b68de3bcc3b26050b85ca05cf5e/utils.js#L36-L54).
+
+_I myself have written [code](https://github.com/Jelmerovereem/functional-programming/blob/main/data-opschonen/static/script.js#L79) to clean up coordinates in the previous course. But the code from Stan was specifically written for this._
 ```js
 fetch('https://opendata.rdw.nl/resource/nsk3-v9n7.json?$limit=6101&$$app_token=zI34snM8XBhNRzxL50vrTeOLA')
 .then(response => response.json())
