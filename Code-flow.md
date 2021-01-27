@@ -148,22 +148,41 @@ function combineData(garageData, garageLocatieData, variableData) {
 
   );
 
-  //capacity
-  outcomeData.forEach((garage)=> {
-      var capacityObj=variableData.find(obj=> {
-          return obj.areaid===garage.areaId
-        }
+//check option and edit data
+  outcomeData = checkOption(variableData, outcomeData);
 
-      ) if (capacityObj===undefined || capacityObj.capacity===undefined) {
-        garage.capacity="onbekend";
-      }
+  renderPoints(outcomeData)
+}
+```
+```js
+function checkOption(variableData, garagesData) {
+	if (variableData.length > 2000) {
+		//paid/free dropdown chosen
+		garagesData.forEach((garage) => {
+			var paidObj = variableData.find(obj => {
+				return obj.areaid === garage.areaId;
+			})
+			if (paidObj === undefined || paidObj.usageid === undefined) {
+				garage.paid = "onbekend";
+			} else {
+				garage.paid = paidObj.usageid;
+			}
+		})
+	} else {
+		//capacity dropdown chosen
+		garagesData.forEach((garage) => {
+			var capacityObj = variableData.find(obj => {
+				return obj.areaid === garage.areaId
+			})
+			if (capacityObj === undefined || capacityObj.capacity === undefined) {
+				garage.capacity = "onbekend";	
+			} else {
+				garage.capacity = capacityObj.capacity;
+			}			
+		})
+	}
 
-      else {
-        garage.capacity=capacityObj.capacity;
-      }
-    }
-
-  ) renderPoints(outcomeData)
+	return garagesData;
 }
 ```
 
