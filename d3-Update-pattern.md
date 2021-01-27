@@ -4,7 +4,7 @@ So it's a crucial part to integrate into your (d3) visualization.
 ![Enter, update & exit](https://miro.medium.com/max/424/1*Oh88pJuBoTjlJpN5QVR08w.png)
 
 **My use case**  
-In my visualization, the user can choose to view the garage capacity or if the garage is free/paid.  
+In my visualization, the user can choose to view the garage **capacity** or if the garage is **free/paid**.  
 This is a great scenario to implement the d3 update pattern.
 
 I have 2 sets of data for the 2 choices the user can make, one with the garages with capacity and the other one with the garages with free or paid.
@@ -15,10 +15,11 @@ const textEnter = textUpdate.enter().append("text");
 
 const textExit = textUpdate.exit().remove();
 ```
-But this way of updating your visualization is deprecated according to Mike Bostock on [Observable](https://observablehq.com/@d3/general-update-pattern).  
+But this way of updating your visualization is _deprecated_ according to Mike Bostock on [Observable](https://observablehq.com/@d3/general-update-pattern).  
 A better way to update your visualization is with the "new" `.join()` method.
 
-After studying the [explanation](https://observablehq.com/@d3/selection-join) of `.join()` from Mike Bostock I experimented and implemented it myself.  
+After studying the [explanation](https://observablehq.com/@d3/selection-join) of `.join()` from Mike Bostock I experimented and implemented it myself.
+
 Let's break it down:  
 First you create a selection of the elements that need to be updated  
 ```js
@@ -50,8 +51,24 @@ If the user chooses to view the paid/free data the old circles need to be remove
 )
 ```
 
-And that's it! Now the visualization is updated according to the new data.
+And **that's it**! Now the visualization is updated according to the new data.
 You can also add the `update => update` in-between if you want to execute code when a circle(garage) is updated.
+
+**Final code:**
+```js
+let circle = group.selectAll("circle");
+
+circle
+  .join(
+    enter => enter.append("circle")
+       .attr("r", 4),
+    exit => exit
+       .attr("fill", "white")
+       .call(exit => exit.transition().duration(500)
+          .attr("opacity", 0)
+	  .remove())
+  )
+```
 
 **Sources**
 * [Update pattern image: https://medium.com/@jordanbautista/you-me-and-d3-a-look-inside-d3-js-enter-update-and-exit-selection-methods-164c5d15e512](https://medium.com/@jordanbautista/you-me-and-d3-a-look-inside-d3-js-enter-update-and-exit-selection-methods-164c5d15e512)
