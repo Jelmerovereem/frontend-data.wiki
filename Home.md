@@ -20,3 +20,10 @@ I'm thrilled to start working with D3.js! I've seen very very cool visualization
 * Cleaning data and write simple, but effective functions
 * Improving my JavaScript skills and experience
 * Write cleaner code and as efficient as possible.
+
+### Pages
+* [Code flow & explanation](https://github.com/Jelmerovereem/frontend-data/wiki/Code-flow)
+* [Concept & conlusion](https://github.com/Jelmerovereem/frontend-data/wiki/Concept)
+* [d3 examples/exercises](https://github.com/Jelmerovereem/frontend-data/wiki/d3-Examples)
+* [d3 update pattern implemented](https://github.com/Jelmerovereem/frontend-data/wiki/d3-Update-pattern)
+* [Datacleaning and transformation](https://github.com/Jelmerovereem/frontend-data/wiki/Datacleaning-and-transforming)
