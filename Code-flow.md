@@ -189,66 +189,60 @@ function checkOption(variableData, garagesData) {
 After I have combined the data I can show the parking spots on the map with `renderPoints()`:
 ```js
 function renderPoints(coordinates) {
-	if (coordinates[0].hasOwnProperty("paid")) {
-		var circle = group.selectAll("circle")
-		.data(coordinates);
+	let circle = group.selectAll("circle");
 
-		circle.exit().remove();
-		circle.enter().append("circle")
-			.attr("r", 4)
-			.attr("transform", (obj) => {
-				return `translate(${projection([obj.long, obj.lat])})`;
-			});
-
-		circle.transition()
-			.duration(500)
-			.attr("fill", (obj) => {
-				if (/VERGUNNING|VERGUNP|VERGUN-ALG|VERGUN-MV/.test(obj.paid)) {
-					return "red"
-				} else if (/BETAALDP|GARAGEP/.test(obj.paid)) {
-					return "orange"
-				} else if (/onbekend/.test(obj.paid)) {
-					return "grey"
-				} else {
-					return "green"
-				}
-			})
-	} else {
-	var circle = group.selectAll("circle")
-	.data(coordinates);
-
-	if (!circle.empty()) {
-		circle.exit().remove();
-	}
-
-	circle.enter().append("circle")
-		.attr("r", 4)
-		.attr("transform", (obj) => {
-			return `translate(${projection([obj.long, obj.lat])})`;
-		})
-		.attr("fill", (obj) => {
-			if (obj.capacity <= 800) {
-				return "red"
-			} else if (obj.capacity > 800 && obj.capacity <= 1600) {
-				return "orange"
-			} else {
-				return "green"
-			}
-	});
-	
-	circle.transition()
-		.duration(500)
-		.attr("fill", (obj) => {
-				if (obj.capacity <= 800) {
-					return "red"
-				} else if (obj.capacity > 800 && obj.capacity <= 1600) {
-					return "orange"
-				} else {
-					return "green"
-				}
-		})
-	}
-
+	circle = circle
+		.data(coordinates, d => d.areaId)
+		.join(
+			enter => enter.append("circle")
+				.attr("r", 4)
+				.attr("transform", (obj) => {
+					return `translate(${projection([obj.long, obj.lat])})`
+				})
+				.attr("fill", (obj) => {
+					if (dropdown.value === "paid/free") {
+						if (/VERGUNNING|VERGUNP|VERGUN-ALG|VERGUN-MV/.test(obj.paid)) {
+							return "red"
+						} else if (/BETAALDP|GARAGEP/.test(obj.paid)) {
+							return "orange"
+						} else if (/onbekend/.test(obj.paid)) {
+							return "grey"
+						} else {
+							return "green"
+						}
+					} else if (dropdown.value === "capacity") {
+						if (obj.capacity <= 600) {
+							return "red"
+						} else if (obj.capacity > 600 && obj.capacity <= 1000) {
+							return "orange"
+						} else if (obj.capacity > 1000) {
+							return "green"
+						} else {
+							return "grey"
+						}
+					}
+				})
+				.attr("opacity", (d) => {
+					if (dropdown.value === "paid/free") {
+						if (/onbekend/.test(d.paid)) {
+							return .1
+						} else {
+							return 1
+						}
+					} else if (dropdown.value === "capacity") {
+						if (d.capacity === "onbekend") {
+							return .1
+						} else {
+							return 1
+						}
+					}
+				}),
+				exit => exit
+					.attr("fill", "white")
+					.call(exit => exit.transition().duration(500)
+						.attr("opacity", 0)
+						.remove())			
+			)
 }
 ```
 
